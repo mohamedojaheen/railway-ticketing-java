@@ -2,7 +2,7 @@
 
 **A Java Swing desktop app for booking train tickets, with loyalty discounts and QR-code tickets.**
 
-![Java](https://img.shields.io/badge/Java-Swing-ED8B00?logo=openjdk&logoColor=white)
+[![Build](https://github.com/mohamedojaheen/railway-ticketing-java/actions/workflows/ci.yml/badge.svg)](https://github.com/mohamedojaheen/railway-ticketing-java/actions/workflows/ci.yml) ![Java](https://img.shields.io/badge/Java-Swing-ED8B00?logo=openjdk&logoColor=white)
 ![ZXing](https://img.shields.io/badge/QR-ZXing%20%2B%20QRGen-000000)
 
 ## Features
