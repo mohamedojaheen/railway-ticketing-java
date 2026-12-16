@@ -1,0 +1,7 @@
+out/
+*.class
+*.jar
+.idea/
+*.iml
+*.png
+*.txt
