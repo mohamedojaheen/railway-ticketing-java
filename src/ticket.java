@@ -116,10 +116,13 @@ public class ticket {
         switch(distination) {
             case "moscow":
                 travell_distace=20.000;
+                break;
             case "london":
                 travell_distace=120.000;
+                break;
             case "berlin":
                 travell_distace=90.000;
+                break;
         }
         return travell_distace;
     }
@@ -134,6 +137,7 @@ public class ticket {
                 +"\nstarting station : "+this.getStarting_station()
                 +"\ndate : "+this.getDate()
                 +"\nticket class : "+this.getclass()
+                +"\nfinal price : "+this.getFinal_price()+"$"
                 +"\n---------------------------------------\n";
     }
     public void getFinalPrice(){
@@ -150,6 +154,7 @@ public class ticket {
                     break;
             }
         }
+        this.final_price = this.price;  // discounts apply to the class price
         System.out.println("Hello "+ client1.getName()+ " thanks for using our platform");
         if( client1.getPensioner_filed() && client1.getAge()>70 ) {
             this.setFinal_price(this.getFinal_price()*0.3);
@@ -170,19 +175,16 @@ public class ticket {
     }
     public void reset_date(){
         System.out.println("enter the property you wan to change it");
-        String setDate=input.nextLine();
-        setDate=this.date;
+        this.date = input.nextLine();
     }
     public void reset_price(){
         System.out.println("enter the property you wan to change it");
-        int set_price=input.nextInt();
-        set_price = this.price;
+        this.price = input.nextInt();
         this.get_Class();
     }
     public void reset_class(){
         System.out.println("enter the property you wan to change it");
-        String set_class=input.nextLine();
-        set_class=this.Class;
+        this.Class = input.nextLine();
         set_Class();
     }
 }

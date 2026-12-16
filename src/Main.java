@@ -155,23 +155,34 @@ public class Main extends JPanel {
                 String Class = (String)chooseClass.getSelectedItem();
                 String destination = (String)chooseDist.getSelectedItem();
                 String date = (String)chooseDate.getSelectedItem();
-                int numTravels = Integer.parseInt(numText.getText());
-                double kmTraveled = Double.parseDouble(kmText.getText());
                 String address = addressText.getText();
                 String birthday = birthdayText.getText();
-                double age = Double.parseDouble(ageText.getText());
-                String ID = idText.getText();
-                int id = Integer.parseInt(ID);
                 boolean pen = pensionerCheckBox.isSelected();
-                PopupFrame popupFrame = new PopupFrame("Finale Price");
+                int numTravels, id;
+                double kmTraveled, age;
+                try {
+                    numTravels = Integer.parseInt(numText.getText().trim());
+                    kmTraveled = Double.parseDouble(kmText.getText().trim());
+                    age = Double.parseDouble(ageText.getText().trim());
+                    id = Integer.parseInt(idText.getText().trim());
+                } catch (NumberFormatException problem) {
+                    JOptionPane.showMessageDialog(null,
+                            "ID, age, distance and number of travels must be numbers.");
+                    return;
+                }
+                PopupFrame popupFrame = new PopupFrame("Final Price");
                 clients c = new clients(id,Name,age,address,pen);
                 ticket t = new ticket(c,date,0,Class,918,"paris",destination,300);
                 golden_clients g = new golden_clients(t);
                 g.setTotal_Number_of_travels(numTravels);
                 g.setTotal_Km_traveled(kmTraveled);
                 g.setBirthday(birthday);
-                QRCode_File.generateTicketQRCode(t,c.getName());
+                g.updateGoldenStatus();
                 t.getFinalPrice();
+                if (g.isGolden()) {
+                    g.calculate_discount();
+                }
+                QRCode_File.generateTicketQRCode(t,c.getName());
                 popupFrame.captureOutput();
                 popupFrame.setVisible(true);
             }

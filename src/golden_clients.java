@@ -43,22 +43,23 @@ public class golden_clients extends clients implements golden_client_Interface{
     public void calculate_discount(){
         switch (ticket1.getclass()) {
             case "first":
-                ticket1.setPrice(300);
-            case "second":
-                ticket1.setPrice(200);
-            case "third":
-                ticket1.setPrice(100);
             case "First":
                 ticket1.setPrice(300);
+                break;
+            case "second":
             case "Second":
                 ticket1.setPrice(200);
+                break;
+            case "third":
             case "Third":
                 ticket1.setPrice(100);
+                break;
         }
 
         if(golden){
             ticket1.setFinal_price(ticket1.getPrice()*0.8);
             if(this.getBirth_day().equals(ticket1.getDate())){
+                ticket1.setFinal_price(0);
                 System.out.println("Congratulation "+super.getName()+", you will get a free ticket " +
                     "it's your lucky day (your birthday) "+super.getName());
                 System.out.println(super.getName()+", your ticket's price is "+0+"$");
@@ -88,6 +89,10 @@ public class golden_clients extends clients implements golden_client_Interface{
         }
         else
             System.out.println(super.getName()+", you are not a golden client");
+    }
+    public boolean isGolden() {return this.golden;}
+    public void updateGoldenStatus(){
+        this.golden = this.total_Km_traveled > 100000 || this.total_Number_of_travels > 50;
     }
     public int getTotal_Number_of_travels() {return this.total_Number_of_travels;}
     public void setTotal_Number_of_travels_and_KM() {

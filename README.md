@@ -26,7 +26,7 @@
 | Over 70 | 50% |
 | Pensioner over 70 | 70% |
 
-**Golden** status needs more than 100,000 km or more than 50 journeys, and adds further discounts for the preferred station, with a free ticket on the passenger's birthday.
+**Golden** status needs more than 100,000 km or more than 50 journeys. Golden passengers get 20% off, more at their preferred station, and a free ticket on their birthday. The booking window and the console walkthrough apply the same rules.
 
 ## Design
 
@@ -63,12 +63,25 @@ Put these from Maven Central in `lib/`: `com.google.zxing:core:3.3.1`, `com.goog
 ```bash
 git clone https://github.com/mohamedojaheen/railway-ticketing-java.git
 cd railway-ticketing-java
-javac -cp "lib/*" -d out src/*.java
-java -cp "out:lib/*" Main        # Windows: java -cp "out;lib/*" Main
+javac -cp "lib/*" -d out src/*.java test/*.java
+java -cp "out:lib/*" Main        # Windows: use ; instead of : in the classpath
+java -cp "out:lib/*" FareTest    # fare rules
 ```
 
-## Known issues
+## Tests
 
-- Two `switch` statements lack `break`, so golden fares and travel distance fall through to the last case.
-- The window does not evaluate golden status; that logic runs in the console walkthrough.
-- Next: fix the above, use enums for class and destination, and add unit tests.
+`test/FareTest.java` checks every class price, each discount, the three golden cases and the distance for each destination. GitHub Actions runs it on every push.
+
+## Fixed in this version
+
+| Fault | Effect before |
+|---|---|
+| Discounts applied to a price that was never set | The booking window always showed $0 |
+| `switch` statements without `break` | Every golden fare became $100 and every distance Berlin's |
+| Golden status only set by console prompts | The window never applied loyalty fares |
+| Reset methods assigned the old value over the input | Corrections were ignored |
+| Non-numeric input in the form | Unhandled exception |
+
+## Next steps
+
+Enums for class and destination, and separating fare logic from input and output.

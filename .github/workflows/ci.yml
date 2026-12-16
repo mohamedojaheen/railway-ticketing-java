@@ -24,4 +24,5 @@ jobs:
           curl -fsSL -o lib/core.jar $base/com/google/zxing/core/3.3.1/core-3.3.1.jar
           curl -fsSL -o lib/javase.jar $base/com/google/zxing/javase/3.3.1/javase-3.3.1.jar
           curl -fsSL -o lib/qrgen.jar $base/net/glxn/qrgen/1.2/qrgen-1.2.jar
-      - run: javac -cp "lib/*" -d out src/*.java
+      - run: javac -cp "lib/*" -d out src/*.java test/*.java
+      - run: java -cp "out:lib/*" FareTest
